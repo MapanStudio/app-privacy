@@ -1,33 +1,30 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Проверка оплаты — Битва слов</title>
+<meta name="referrer" content="no-referrer">
+<title>Проверяем оплату · Битва слов</title>
 <style>
-body{background:#f4f6fb;color:#17233c;font:16px/1.65 system-ui,sans-serif;margin:0}
-main{max-width:740px;margin:6vh auto;padding:16px}article{background:white;border:1px solid #e0e5ef;border-radius:20px;padding:clamp(18px,5vw,36px)}
-h1,h2{line-height:1.24}h1{font-size:clamp(25px,5vw,33px)}h2{font-size:21px;margin-top:1.6em}a{color:#2452ae}small{color:#52678a}
-.go{display:block;border-radius:12px;padding:14px;text-decoration:none;background:#087663;color:white;text-align:center;font-weight:700}
+*{box-sizing:border-box}body{margin:0;display:grid;min-height:100svh;place-items:center;background:#f0f5fc;color:#12294a;font:16px/1.45 system-ui,sans-serif}
+main{width:min(420px,94vw);text-align:center}
+article{background:white;border:1px solid #dfe9f8;border-radius:22px;padding:28px 20px;box-shadow:0 12px 40px #1f447012}
+strong{color:#1d599f;font-size:14px}h1{font-size:clamp(21px,6vw,26px);margin:15px 0 6px}
+p{margin:0 0 22px;color:#516684}
+.go{display:block;color:white;background:#06735b;border-radius:12px;padding:15px;font-weight:650;text-decoration:none}
+footer{padding:18px 0;font-size:12px}footer a{color:#536886;margin:0 6px}
 </style></head>
-<body><main><article><small>MapanStudio · Сто к одному · Битва слов</small>
-<h1>Проверка оплаты</h1>
-<p>Игра запросит статус заказа и баланс. Начисление возможно только после подтверждения платежа сервером.</p>
+<body><main><article><strong>Битва слов</strong>
+<h1>Проверяем оплату</h1><p>Статус заказа и баланс обновятся в игре.</p>
 <a class="go" href="bitvaslov://payment">Вернуться в игру</a>
-<p>Если браузер не открыл приложение, нажмите кнопку или откройте «Битву слов» вручную и перейдите в магазин. В тестовом режиме игровой баланс не меняется.</p>
-<script>
-history.replaceState(null,"",location.pathname);
-if (/Android/i.test(navigator.userAgent)) {
-  setTimeout(function() {
-    if (document.hidden) return;
-    // Keep the fallback button visible even if the browser blocks the custom scheme.
-    const attempt = document.createElement("iframe");
-    attempt.hidden = true;
-    attempt.title = "Открыть игру";
-    attempt.src = "bitvaslov://payment";
-    document.body.appendChild(attempt);
-    setTimeout(() => attempt.remove(), 3000);
-  }, 400);
+</article><footer><a href="bitva-slov-privacy.html">Конфиденциальность</a>
+<a href="bitva-slov-offer.html">Оферта</a><a href="mailto:zdribin@gmail.com">Помощь</a></footer>
+</main><script>
+const manual=location.hash==='#manual';
+history.replaceState(null,'',location.pathname);
+if (!manual && /Android/i.test(navigator.userAgent)) {
+  const fallback=encodeURIComponent(location.origin+location.pathname+'#manual');
+  const intent='intent://payment#Intent;scheme=bitvaslov;package=ru.mapan.slovoduel;S.browser_fallback_url='+fallback+';end';
+  const timer=setTimeout(()=>{if(!document.hidden) location.replace(intent)},450);
+  document.querySelector('.go').addEventListener('click',()=>clearTimeout(timer));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer)});
 }
-</script>
-<p>Связаться с разработчиком можно по адресу <a href="mailto:zdribin@gmail.com">zdribin@gmail.com</a>.</p>
-<a href="bitva-slov.html">Страница игры</a> · <a href="bitva-slov-privacy.html">Политика конфиденциальности</a>
-</article></main></body></html>
+</script></body></html>
